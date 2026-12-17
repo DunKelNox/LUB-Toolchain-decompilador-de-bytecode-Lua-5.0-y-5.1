@@ -1,0 +1,1016 @@
+==============================================================================
+REPORTE DE PRUEBA MASIVA — LUB parser / disassembler / decompilador
+==============================================================================
+Fecha          : 2026-12-17 08:47:08
+Carpeta        : luafiles 2026
+Python         : 3.14.3 (Windows)
+Recompilado    : sí (lupa / Lua 5.1; los .lub 5.0 solo se validan por sintaxis) + luac 5.0 externo: luac.exe
+Nombres        : --names ACTIVO (nombres sugeridos en bucles for..in pairs/ipairs; heuristica, no los originales)
+Procesos/Límite: 2 / 120s por archivo
+Duración total : 371.6s
+
+Cómo leer este reporte:
+  COMPLETO    = todas las funciones se reconstruyeron;  PARCIAL = alguna quedó como comentario
+  IDENTICO    = el Lua decompilado, recompilado, da el mismo bytecode (constantes comparadas por valor)
+  SINTAXIS_OK = (archivos Lua 5.0) el Lua generado es sintácticamente válido; sin luac 5.0 no se compara el bytecode
+  ESTRUCTURA  = mismo código salvo números de registro, y el flujo de datos se VERIFICÓ idéntico (equivalente)
+  ESTRUCTURA_SOSPECHOSA   = solo cambian registros, pero alguna lectura recibe valores de OTRAS instrucciones: revisar
+  ESTRUCTURA_SIN_VERIFICAR = solo cambian registros; no se pudo analizar el flujo de datos (función muy grande, etc.)
+  DIFIERE     = el bytecode recompilado es distinto: revisar (puede ser equivalente, p.ej. un temporal)
+  NO_COMPILA  = el Lua generado tiene un error de sintaxis -> es un BUG del decompilador
+  Modo 'sin_debug' = se ignoran los nombres de locales (así vienen la mayoría de los .lub de RO)
+
+── 1. ARCHIVOS ──────────────────────────────────────────────────────────────
+Total analizados : 901
+  BYTECODE          : 867
+    Lua 5.0         : 61
+    Lua 5.1         : 806
+  TEXTO             : 32
+    .lua fuente     : 11
+    .lub que es texto: 21
+    de GRF Editor   : 0   (texto generado por el decompilador de GRF Editor)
+    no compila      : 1
+  PARSE_ERROR       : 2
+    corrupto (0x00 → 0x20, conversión de texto)   : 2
+  BINARIO/OTRO      : 0
+
+── 2. PARSER Y DISASSEMBLER (solo bytecode) ─────────────────────────────────
+Parseados OK           : 867
+Disassembly con error  : 0
+Con opcodes desconocidos: 0
+Con bytes sobrantes    : 0
+Con debug info (locales): 181 / 867
+Con line info           : 867 / 867
+Cabeceras encontradas:
+     806  Lua 5.1 int=4 size_t=4 instr=4 num=8
+      61  Lua 5.0 int=4 size_t=4 instr=4 num=8
+Funciones totales: 24,612   instrucciones: 8,830,370   constantes: 1,142,198
+
+── 3. DECOMPILACIÓN ─────────────────────────────────────────────────────────
+Modo 'normal' — con debug info si existe  [867 archivos]
+   Archivos completos (0 funciones fallidas):   867  100.0%
+   Archivos parciales                       :     0    0.0%
+   Archivos con fallo total (main)          :     0    0.0%
+   Excepciones inesperadas (BUG)            :     0
+   Funciones reconstruidas                  : 24,612 / 24,612  100.0%
+   Recompilado y comparado con el original:
+      IDENTICO                :   867  bytecode idéntico
+
+Modo 'sin_debug' — IGNORANDO debug info (como en archivos stripped)  [181 archivos]
+   Archivos completos (0 funciones fallidas):   181  100.0%
+   Archivos parciales                       :     0    0.0%
+   Archivos con fallo total (main)          :     0    0.0%
+   Excepciones inesperadas (BUG)            :     0
+   Funciones reconstruidas                  : 23,905 / 23,905  100.0%
+   Recompilado y comparado con el original:
+      IDENTICO                :   181  bytecode idéntico
+
+── 4. CAUSAS DE FUNCIONES NO RECONSTRUIDAS (todas, modo 'normal') ────────────
+Ninguna: todas las funciones se reconstruyeron.
+
+── 5. DESGLOSE POR CARPETA (modo 'normal') ───────────────────────────────────
+carpeta                      archivos completos  parcial  otros
+GRF 2                             449       427        0     22
+lua files otro                      1         1        0      0
+luafiles514 español                31        31        0      0
+luafiles514 ingles                 31        31        0      0
+luafiles514 original              379       367        0     12
+qualityanalysistool                10        10        0      0
+
+── 6. RENDIMIENTO ───────────────────────────────────────────────────────────
+Más lentos en decompilar:
+     18.86s     9067.2 KB  GRF 2\luafiles514\lua files\equipmentproperties\equipmentproperties.lub
+     10.05s     3415.8 KB  GRF 2\luafiles514\lua files\navigation\navi_npcdistance_us.lub
+     10.00s     6095.4 KB  luafiles514 original\lua files\equipmentproperties\equipmentproperties.lub
+      9.43s     3207.4 KB  luafiles514 original\lua files\navigation\navi_npcdistance_br.lub
+      4.78s     1461.8 KB  GRF 2\luafiles514\lua files\navigation\navi_linkdistance_us.lub
+      4.31s     1119.6 KB  GRF 2\luafiles514\lua files\navigation\navi_linkdistance.lub
+      4.17s     1561.2 KB  luafiles514 original\lua files\navigation\navi_linkdistance_br.lub
+      4.11s     1682.1 KB  GRF 2\luafiles514\lua files\enchant\enchantlist.lub
+Más grandes:
+      9067.2 KB  13252 funciones  GRF 2\luafiles514\lua files\equipmentproperties\equipmentproperties.lub
+      6095.4 KB   9345 funciones  luafiles514 original\lua files\equipmentproperties\equipmentproperties.lub
+      3415.8 KB      1 funciones  GRF 2\luafiles514\lua files\navigation\navi_npcdistance_us.lub
+      3207.4 KB      1 funciones  luafiles514 original\lua files\navigation\navi_npcdistance_br.lub
+      1849.0 KB      1 funciones  qualityanalysistool\qatoolitemdbnametbl.lub
+
+── 7. ARCHIVOS CON PROBLEMAS (detalle) ───────────────────────────────────────
+* GRF 2\lua files\skillinfoz\skilldescript.lua  (531.4 KB)
+  PARSE_ERROR: Número de prueba de la cabecera inválido (2.158305222829189e-177): formato de lua_Number no soportado. -- el archivo parece CORRUPTO, no un formato nuevo: los bytes 0x00 fueron sustituidos por 0x20 (espacio) por una conversion de texto (editor, portapapeles...). No se puede recuperar con seguridad: 
+* GRF 2\lua files\skillinfoz\skillinfolist.lua  (307.2 KB)
+  PARSE_ERROR: lua_Number entero (integral flag = 1) no soportado: se esperaba punto flotante -- el archivo parece CORRUPTO, no un formato nuevo: los bytes 0x00 fueron sustituidos por 0x20 (espacio) por una conversion de texto (editor, portapapeles...). No se puede recuperar con seguridad: usa una copia binaria in
+(Además, 1 archivo(s) de texto no compilan: ver la sección 9.)
+
+── 8. LISTADO COMPLETO ───────────────────────────────────────────────────────
+archivo                                                                        KB  func   estado (normal)                   recomp.
+GRF 2\ai\ai.lua                                                              13.7     -             TEXTO                         -
+GRF 2\ai\const.lua                                                            2.4     -             TEXTO                         -
+GRF 2\ai\util.lua                                                             2.6     -             TEXTO                         -
+GRF 2\chatwndinfo_u.lua                                                       0.9     -             TEXTO                         -
+GRF 2\lua files\accessoryid.lub                                              55.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\accname.lub                                                  74.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\admin\pcidentity.lub                                          4.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\chatwndinfo\chatwndinfo.lub                                   1.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\chatwndinfo\chatwndinfo_f.lub                                 1.6     6          COMPLETO                  IDENTICO
+GRF 2\lua files\common.lub                                                    0.7     4          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\accessoryid.lub                                    113.9     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\accname.lub                                        145.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\accname_f.lub                                        0.3     2          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\changedirectorylist.lub                              1.6     2          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\jobidentity.lub                                    156.4     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\jobname.lub                                        190.7     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\jobname_f.lub                                        1.2     6          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\kaframovemapservicelist.lub                          1.7     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\kaframovemapservicelist_f.lub                        0.9     3          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\npcidentity.lub                                    147.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\npclocationradius.lub                                0.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\npclocationradius_f.lub                              0.3     2          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\petinfo.lub                                          8.6     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\spriterobeid.lub                                     0.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\spriterobename.lub                                   0.3     1          COMPLETO                  IDENTICO
+GRF 2\lua files\datainfo\spriterobename_f.lub                                 0.3     2          COMPLETO                  IDENTICO
+GRF 2\lua files\debugui\_debugwndinfo.lua                                     0.2     -             TEXTO                         -
+GRF 2\lua files\debugui\debuginginterfacedata.lub                           101.6   183          COMPLETO                  IDENTICO
+GRF 2\lua files\debugui\debuginginterfaceinit.lub                             0.2     2          COMPLETO                  IDENTICO
+GRF 2\lua files\debugui\exeptionitemname.lub                                  0.9     1          COMPLETO                  IDENTICO
+GRF 2\lua files\effecttool\effecttoolutil.lub                                 8.7     7          COMPLETO                  IDENTICO
+GRF 2\lua files\emotion\emotionlist.lub                                      17.5     1          COMPLETO                  IDENTICO
+GRF 2\lua files\emotion\emotionlist_f.lub                                     2.4     9          COMPLETO                  IDENTICO
+GRF 2\lua files\emotionlist.lub                                              20.0     8          COMPLETO                  IDENTICO
+GRF 2\lua files\hotkey.lub                                                   19.1    13          COMPLETO                  IDENTICO
+GRF 2\lua files\msgstring_us.lub                                             19.3     -             TEXTO                         -
+GRF 2\lua files\optioninfo\cmdinfo.lub                                        3.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\optioninfo\optioninfo.lub                                     3.9     1          COMPLETO                  IDENTICO
+GRF 2\lua files\optioninfo\optioninfo_f.lub                                   2.6     6          COMPLETO                  IDENTICO
+GRF 2\lua files\ridingspreditinfo\ridingspreditinfo.lub                       2.4     1          COMPLETO                  IDENTICO
+GRF 2\lua files\ridingspreditinfo\ridingspreditinfo_f.lub                     9.1    14          COMPLETO                  IDENTICO
+GRF 2\lua files\seekparty\party_booking.lub                                  14.7    12          COMPLETO                  IDENTICO
+GRF 2\lua files\seekparty\party_booking_config.lub                           15.7     1          COMPLETO                  IDENTICO
+GRF 2\lua files\seekparty\party_booking_function.lub                          2.8    11          COMPLETO                  IDENTICO
+GRF 2\lua files\skilleffectinfo\actorstate.lub                                1.6     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skilleffectinfo\effectid.lub                                  2.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skilleffectinfo\skilleffectinfo_f.lub                         3.5    13          COMPLETO                  IDENTICO
+GRF 2\lua files\skilleffectinfo\skilleffectinfolist.lub                       4.9     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfo\jobinheritlist.lub                                  2.4     3          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfo\skillinfo_f.lub                                     1.4     4          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfo\skilltreeview.lub                                  81.0     2          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\jobinheritlist.lub                                13.2     3          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\skilldescript.lua                                531.4     -       PARSE_ERROR                         -
+GRF 2\lua files\skillinfoz\skilldescript.lub                                564.7     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\skilldescript_.lub                               535.3     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\skillid.lub                                       52.5     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\skillinfo_f.lub                                    7.8    14          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\skillinfolist.lua                                307.2     -       PARSE_ERROR                         -
+GRF 2\lua files\skillinfoz\skillinfolist.lub                                334.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\skillinfoz\skilltreeview.lub                                 42.9     1          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\2dlayerdir_f.lub                                 10.8     5          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\2dlayerdir_female.lub                           164.2     1          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\2dlayerdir_male.lub                             159.4     1          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\biglayerdir_female.lub                          167.3     1          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\biglayerdir_male.lub                            163.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\smalllayerdir_female.lub                         34.7     1          COMPLETO                  IDENTICO
+GRF 2\lua files\spreditinfo\smalllayerdir_male.lub                           33.8     1          COMPLETO                  IDENTICO
+GRF 2\lua files\stateicon\efstids.lub                                        36.1     2          COMPLETO                  IDENTICO
+GRF 2\lua files\stateicon\stateiconimginfo.lua                                1.4     -             TEXTO                         -
+GRF 2\lua files\stateicon\stateiconimginfo.lub                                3.4     1          COMPLETO                  IDENTICO
+GRF 2\lua files\stateicon\stateiconinfo.lua                                  92.8     -             TEXTO                         -
+GRF 2\lua files\stateicon\stateiconinfo.lub                                  80.0     1          COMPLETO                  IDENTICO
+GRF 2\lua files\stateicon\stateiconinfo_f.lub                                17.4     9          COMPLETO                  IDENTICO
+GRF 2\lua files\wndinfo.lub                                                   4.2     4          COMPLETO                  IDENTICO
+GRF 2\lua514\data\luafiles514\lua files\datainfo\jobname.lub                199.0     1          COMPLETO                  IDENTICO
+GRF 2\lua514\data\luafiles514\lua files\datainfo\npcidentity.lub            151.3     1          COMPLETO                  IDENTICO
+GRF 2\lua514\data\luafiles514\lua files\effecttool\malangdo.lua               1.5     -             TEXTO                         -
+GRF 2\lua514\data\luafiles514\lua files\stateicon\efstids.lub                43.3     2          COMPLETO                  IDENTICO
+GRF 2\lua514\data\luafiles514\lua files\stateicon\stateiconimginfo.lub        8.1     1          COMPLETO                  IDENTICO
+GRF 2\lua514\data\luafiles514\lua files\stateicon\stateiconinfo.lub         111.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\admin\pcidentity.lub                              4.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\agit\agitconfig.lub                               6.7     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\agit\agitconfig_f.lub                             1.6     5          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\chatwndinfo\chatwndinfo.lub                       1.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\chatwndinfo\chatwndinfo_f.lub                     1.6     6          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\common.lub                                        1.6     7          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\damageskin\damageskininfo.lub                     1.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\damageskin\damageskininfo_f.lub                   1.0     5          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\damageskin\damageskinlist.lub                     0.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\accessoryid.lub                        178.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\accname.lub                            255.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\accname_f.lub                            0.7     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\addrandomoption_f.lub                    0.9     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\addrandomoptionnametable.lub            27.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\changedirectorylist.lub                  1.6     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\enumvar.lub                             20.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\jobidentity.lub                        216.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\jobname.lub                            341.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\jobname_f.lub                            3.4    13          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\kaframovemapservicelist.lub              1.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\kaframovemapservicelist_f.lub            1.0     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\lapineddukddakbox.lub                   51.8     7          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\lapineupgradebox.lub                   213.5     8          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\npcidentity.lub                        273.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\npclocationradius.lub                    0.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\npclocationradius_f.lub                  0.3     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\petinfo.lub                             42.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\questinfo_f.lub                          4.1     8          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\shadowtable.lub                         68.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\spriterobeid.lub                        17.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\spriterobename.lub                      44.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\spriterobename_f.lub                     1.1     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\tb_cashshop_banner.lub                   0.9     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\tb_checkattendance_banner.lub            0.8     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\tb_layer_priority.lub                   23.2     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\titletable.lub                           3.0     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\weapontable.lub                         12.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\datainfo\weapontable_f.lub                        1.4     6          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\deletefiles.lub                                   0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\deletefiles_f.lub                                 0.4     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@20cn1.lub                            6.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@20cn2.lub                           18.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@4cdn.lub                             1.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@4igd.lub                             1.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@4inq.lub                            15.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@4mag.lub                            18.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@4tro.lub                            17.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@4win.lub                            15.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@adv.lub                            138.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@advs.lub                           138.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@ba_go.lub                           21.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@bamn.lub                            30.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@ch_t.lub                           344.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@ch_u.lub                            82.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@cor.lub                             18.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@crd.lub                             38.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@def03.lub                           17.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@dth1.lub                            34.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@dth2.lub                            34.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@dth3.lub                            10.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@eom.lub                             66.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@exds.lub                            23.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@exhn.lub                           100.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@exnw.lub                            27.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@exse.lub                            24.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@exsh.lub                            54.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@exsr.lub                            22.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@f_lake.lub                         128.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@ge_sn.lub                            2.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@ghg.lub                              4.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@gl_prq.lub                         143.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@gol1.lub                            15.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@gol2.lub                            29.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@halo.lub                            30.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@herbs.lub                           45.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@hgd1.lub                            17.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@infi.lub                           108.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@iwp.lub                            121.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@jorchs.lub                          12.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@jorlab.lub                           6.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@jtb.lub                             28.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@lab.lub                             16.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@lost.lub                            34.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@ma_b.lub                            17.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@mir.lub                             12.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@mjo1.lub                             9.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@mjo2.lub                            94.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@nyr.lub                              0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@oz.lub                              16.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@pbs.lub                            260.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@pop1.lub                            11.2     -             TEXTO                         -
+GRF 2\luafiles514\lua files\effecttool\1@pop3.lub                            30.4     -             TEXTO                         -
+GRF 2\luafiles514\lua files\effecttool\1@slug.lub                           163.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@slw.lub                             96.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@soul.lub                            54.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@spa2.lub                            38.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@sthb.lub                            61.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@sthc.lub                            10.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@sthd.lub                            11.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@swat.lub                            53.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@tcamp.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@tnm1.lub                             0.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@tnm2.lub                             6.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@tnm3.lub                             1.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@twas.lub                            30.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@twbs.lub                            30.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@twig.lub                            61.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@twsd.lub                           149.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrac1.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrac2.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrcas.lub                           47.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrclo.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrev.lub                            52.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrgen.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrhha.lub                           14.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrpo.lub                             8.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@vrsn.lub                            39.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\1@whl.lub                             37.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\2@ch_t.lub                            10.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\2@exds.lub                            27.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\2@mir.lub                             12.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\2@nyr.lub                             39.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\2@vrclo.lub                            4.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\3@ch_t.lub                           102.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\abyss_04.lub                          72.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\air_if.lub                            37.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\amicit01.lub                          40.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\amicit02.lub                          30.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\amicitia1.lub                         38.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\amicitia2.lub                         30.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_2whs01.lub                         25.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_2whs02.lub                         56.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_bath.lub                           29.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_in01.lub                           40.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_lib.lub                            19.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_lost.lub                           34.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_maison.lub                         25.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_pw01.lub                          141.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_pw02.lub                           43.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ba_pw03.lub                          158.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_death.lub                           6.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_depth1.lub                         77.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_depth2.lub                         87.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_grass.lub                           4.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_ice.lub                            39.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_lava.lub                           61.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_soul.lub                           31.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_temple.lub                          4.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\bl_venom.lub                          49.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\clb_kuma.lub                          17.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\clock_01.lub                          83.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\cmd_bhole.lub                        259.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\comodo.lub                             2.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\effectfunc.lub                        15.1     9          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\effectmsgid.lub                        1.3     -             TEXTO                         -
+GRF 2\luafiles514\lua files\effecttool\effecttoolutil.lub                     2.0     5          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\effecttoolutil_ver_2.lub               0.6     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ein_dun03.lub                        144.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\for_dun01.lub                        306.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\for_dun02.lub                         23.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\forcerendereffect.lub                  2.5     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\grademk.lub                            6.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\gw_fild01.lub                         15.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\gw_fild02.lub                         44.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\har_in01.lub                           7.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\harboro1.lub                          25.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\harboro2.lub                           0.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_dun1.lub                         17.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_ent1.lub                        120.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_ent2.lub                         58.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_ent3.lub                         62.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_in1.lub                          17.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_in2.lub                          12.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_in3.lub                          55.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_in4.lub                          58.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_lb.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_out1.lub                         10.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_out2.lub                         48.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_out3.lub                         16.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_out4.lub                         45.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\hero_tra.lub                          29.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\herosria.lub                         185.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\icas_in.lub                           38.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\icas_in2.lub                           0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\icecastle.lub                         46.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\iz_d04_i.lub                          34.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\iz_d05_i.lub                          62.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\job4_bio.lub                           2.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\job4_mag.lub                          18.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\job4_tro.lub                           4.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_ab01.lub                          89.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_ab02.lub                          40.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_back1.lub                        121.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_back2.lub                        110.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_back3.lub                         62.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_back4.lub                        109.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_back5.lub                         15.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_back6.lub                         85.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_dun01.lub                         68.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_dun02.lub                         40.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_dun03.lub                          7.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_maze.lub                          33.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_nest.lub                          12.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_que.lub                           40.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_root1.lub                         26.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_root2.lub                         27.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_root3.lub                         85.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_safty1.lub                        21.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_safty2.lub                         9.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_sanct.lub                        116.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_tail.lub                          62.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_twice.lub                        163.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\jor_twig.lub                          61.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasa_dun01.lub                        73.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasa_dun02.lub                       115.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasa_dun03.lub                       170.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasa_dun_q.lub                       170.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasa_fild01.lub                        0.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasa_sea.lub                          54.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\lasagna.lub                           12.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ma_scene01.lub                        21.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\malangdo.lub                           4.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\mjo_wst01.lub                        107.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\moro_cav.lub                          10.6     -             TEXTO                         -
+GRF 2\luafiles514\lua files\effecttool\moro_vol.lub                           1.0     -             TEXTO                         -
+GRF 2\luafiles514\lua files\effecttool\morocc.lub                            50.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\nakhyang.lub                           4.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\nif_dun01.lub                         38.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\nif_dun02.lub                         64.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\odin_past.lub                         19.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\oz_dun01.lub                          16.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\oz_dun02.lub                          75.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\paramk.lub                             5.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\pay_d03_i.lub                         43.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\pbse.lub                             259.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prontera.lub                           2.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_cas.lub                           42.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_cas_q.lub                          4.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_church.lub                         8.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_elib.lub                          10.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_in.lub                             9.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_lib.lub                            1.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_lib_q.lub                          1.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_mz03_i.lub                        69.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_prison.lub                        31.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\prt_q.lub                             16.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\pub_cat.lub                           24.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\pud_land.lub                          29.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\que_swat.lub                          53.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\que_thr.lub                            0.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ra_pol01.lub                          19.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\ra_temple.lub                        116.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\rebel_in.lub                          21.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\rockrdg1.lub                          58.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\rockrdg2.lub                          59.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\slabw01.lub                          114.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\sp_cor.lub                            18.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\sp_rudus.lub                          25.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\sp_rudus2.lub                         33.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\sp_rudus3.lub                         34.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\sp_rudus4.lub                         82.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\star_frst.lub                         11.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\t_garden.lub                          51.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\tur_d03_i.lub                         52.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\tur_d04_i.lub                         46.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\verus01.lub                           50.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\verus03.lub                           15.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\vr_bob.lub                             1.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\wolfvill.lub                         109.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\x_prt_evt.lub                        128.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\effecttool\x_prt_in.lub                           2.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\emotion\emotionlist.lub                          17.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\emotion\emotionlist_f.lub                         2.4     9          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\enchant\enchantlist.lub                        1682.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\enchant\enchantlist_f.lub                        28.8    26          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\entryqueue\entryqueuelist.lub                     3.0     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\equipmentproperties\equipmentproperties.lub    9067.2 13252          COMPLETO                  IDENTICO
+…\luafiles514\lua files\equipmentproperties\equipmentpropertiesorder.lub    103.1     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\hateffectinfo\effecthatitemtable.lub              0.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\hateffectinfo\footprinteffectinfo.lub             6.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\hateffectinfo\hateffect_f.lub                     7.4    25          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\hateffectinfo\hateffectids.lub                   17.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\hateffectinfo\hateffectinfo.lua                   0.5     -             TEXTO                         -
+GRF 2\luafiles514\lua files\hateffectinfo\hateffectinfo.lub                  39.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\hotkey.lub                                       30.4    17          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\itemdbnametbl.lub                              1205.8     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\itemreform\itemreformsystem.lub                 303.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\jobname.lub                                     132.4     -             TEXTO                         -
+GRF 2\luafiles514\lua files\mapskydata\mapskydata.lub                        17.3     9          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\msgstring_us.lub                                 32.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_f.lub                             6.6     -             TEXTO                         -
+GRF 2\luafiles514\lua files\navigation\navi_link.lub                        398.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_link_us.lub                     556.7     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_linkdistance.lub               1119.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_linkdistance_us.lub            1461.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_map.lub                          48.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_map_us.lub                       65.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_mob.lub                         207.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_mob_us.lub                      314.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_npc.lub                         260.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_npc_us.lub                      908.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_npcdistance.lub                1260.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_npcdistance_us.lub             3415.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_picknpc.lub                       0.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_picknpc_us.lua                    0.2     -             TEXTO                         -
+GRF 2\luafiles514\lua files\navigation\navi_picknpc_us.lub                    8.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\navigation\navi_scroll_us.lub                     0.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\newskillinfo\jobinheritlist.lub                  16.0     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\npcidentity.lub                                   2.4     -             TEXTO                         -
+GRF 2\luafiles514\lua files\offsetitempos\offsetitempos.lub                  24.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\offsetitempos\offsetitempos_f.lub                 3.0     7          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\optioninfo\cmdinfo.lub                            3.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\optioninfo\optioninfo_f.lub                       3.1     7          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\epquest\ep_141quest_list.lub                6.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\epquest\questinfo\epsoid141_list.lub       34.9     1          COMPLETO                  IDENTICO
+…uafiles514\lua files\quest\localquest\local_begintutorialquest_list.lub      0.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\localquest\local_dewataquest_list.lub       2.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\localquest\local_malayaquest_list.lub       6.7     1          COMPLETO                  IDENTICO
+…afiles514\lua files\quest\localquest\questinfo\l_begintutorial_list.lub      1.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\localquest\questinfo\l_dewata_list.lub     11.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\localquest\questinfo\l_malaya_list.lub     42.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\quest\quest_function.lub                          7.4    16          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\ridingspreditinfo\ridingspreditinfo.lub           2.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\ridingspreditinfo\ridingspreditinfo_f.lub         9.2    14          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\seekparty\party_booking_config.lub               15.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\seekparty\party_booking_function.lub              3.0    11          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\selectpackage\selectpackageitem.lub              29.7     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\service_usa\externalsettings_usa.lub              3.2     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\signboardlist.lua                                 2.4     -             TEXTO                         -
+GRF 2\luafiles514\lua files\signboardlist.lub                                39.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\signboardlist_f.lub                               0.9     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skilleffectinfo\actorstate.lub                    1.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skilleffectinfo\effectid.lub                      4.5     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skilleffectinfo\skilleffectinfo_f.lub             3.8    14          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skilleffectinfo\skilleffectinfolist.lub          10.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\jobinheritlist.lub                    22.3     3          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\skilldelaylist.lub                   287.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\skilldescript.lub                   1010.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\skillid.lub                           92.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\skillinfo_f.lub                       10.6    21          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\skillinfolist.lub                    538.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\skillinfoz\skilltreeview.lub                     75.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\2dlayerdir_f.lub                     12.1     5          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\_new_2dlayerdir_f.lub                14.6     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\_new_biglayerdir_female.lub         400.8     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\_new_biglayerdir_male.lub           387.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\_new_smalllayerdir_female.lub        36.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\_new_smalllayerdir_male.lub          34.3     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\biglayerdir_female.lub              173.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\biglayerdir_male.lub                169.0     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\smalllayerdir_female.lub             34.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\smalllayerdir_male.lub               34.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\spreditinfo\spreditinfo_f.lub                     2.9     7          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stateicon\efstids.lub                            65.9     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stateicon\stateiconimginfo.lub                   36.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stateicon\stateiconinfo.lub                     201.2     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stateicon\stateiconinfo_f.lub                    17.6     9          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stylingshop\stylingshopinfo.lub                   4.9     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stylingshop\stylingshopinfo_f.lub                 8.3    22          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\stylingshopinfo.lub                               3.6     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\transparentitem\transparentitem.lub              15.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\transparentitem\transparentitem_f.lub             0.5     2          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\wndinfo.lub                                       4.2     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\worldviewdata\worldviewdata_f.lub                 1.2     4          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\worldviewdata\worldviewdata_info.lub              8.6    16          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\worldviewdata\worldviewdata_language.lub         23.1     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\worldviewdata\worldviewdata_list.lub              1.4     1          COMPLETO                  IDENTICO
+GRF 2\luafiles514\lua files\worldviewdata\worldviewdata_table.lub            58.8     1          COMPLETO                  IDENTICO
+GRF 2\optioninfo.lub                                                          1.6     1          COMPLETO                  IDENTICO
+lua files otro\skillinfoz\skilldescript.lub                                 571.5     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\adventureguide_f.lub            25.6    14          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\availablejoblist.lub           276.9     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\availablejoblist_f.lub           0.4     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_armor.lub                 80.1     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_dungeon.lub                6.3     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_episode.lub               13.1     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_intro.lub                  1.2     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_monster.lub               60.2     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_quest.lub                 62.4     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\adventureguide\guide_weapon.lub                84.1     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\agit\agitconfig.lub                             6.5     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\addrandomoptionnametable.lub          28.1     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\lapineddukddakbox.lub                126.0     7          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\lapineupgradebox.lub                 243.2     7          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\pcjobname.lub                          0.4     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\pcjobnamegender.lub                   17.1     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\tb_cashshop_banner.lub                 1.9     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\datainfo\titletable.lub                         1.7     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\enchant\enchantlist.lub                       473.8     1          COMPLETO                  IDENTICO
+…s514 español\lua files\equipmentproperties\equipmentpropertiesorder.lub    102.8     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\itemreform\itemreformsystem.lub               116.5     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\msgstring_br.lub                               37.5     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\optioninfo\gamesettings.lub                    16.8     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\probabilityinfo\packageitem.lub              1334.1     2          COMPLETO                  IDENTICO
+luafiles514 español\lua files\selectpackage\selectpackageitem.lub            48.8     3          COMPLETO                  IDENTICO
+luafiles514 español\lua files\signboardlist.lub                             102.5     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\skillinfoz\skilldescript.lub                 1007.4     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\skillinfoz\skillinfolist.lub                  536.3     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\stateicon\stateiconinfo.lub                   199.6     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\worldviewdata\worldviewdata_language.lub       24.3     1          COMPLETO                  IDENTICO
+luafiles514 español\lua files\worldviewdata\worldviewdata_list.lub            1.2     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\adventureguide_f.lub             25.6    14          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\availablejoblist.lub            276.9     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\availablejoblist_f.lub            0.4     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_armor.lub                  80.1     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_dungeon.lub                 6.3     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_episode.lub                13.1     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_intro.lub                   1.2     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_monster.lub                60.2     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_quest.lub                  62.4     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\adventureguide\guide_weapon.lub                 84.1     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\agit\agitconfig.lub                              6.5     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\addrandomoptionnametable.lub           26.9     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\lapineddukddakbox.lub                 125.2     7          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\lapineupgradebox.lub                  242.4     7          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\pcjobname.lub                           0.4     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\pcjobnamegender.lub                    14.7     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\tb_cashshop_banner.lub                  1.9     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\datainfo\titletable.lub                          2.5     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\enchant\enchantlist.lub                        472.1     1          COMPLETO                  IDENTICO
+…es514 ingles\lua files\equipmentproperties\equipmentpropertiesorder.lub    103.1     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\itemreform\itemreformsystem.lub                116.4     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\msgstring_br.lub                                33.8     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\optioninfo\gamesettings.lub                     16.4     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\probabilityinfo\packageitem.lub               1312.6     2          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\selectpackage\selectpackageitem.lub             48.2     3          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\signboardlist.lub                              108.2     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\skillinfoz\skilldescript.lub                   950.5     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\skillinfoz\skillinfolist.lub                   536.2     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\stateicon\stateiconinfo.lub                    194.4     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\worldviewdata\worldviewdata_language.lub        23.8     1          COMPLETO                  IDENTICO
+luafiles514 ingles\lua files\worldviewdata\worldviewdata_list.lub             1.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\admin\pcidentity.lub                           4.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\admin\pcjobname.lub                            6.7     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\adventureguide_f.lub           25.6    14          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\availablejoblist.lub          276.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\availablejoblist_f.lub          0.4     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_armor.lub                80.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_dungeon.lub               6.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_episode.lub              13.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_intro.lub                 1.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_monster.lub              60.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_quest.lub                62.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\adventureguide\guide_weapon.lub               84.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\agit\agitconfig.lub                            6.6     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\agit\agitconfig_f.lub                          1.8     6          COMPLETO                  IDENTICO
+luafiles514 original\lua files\chatwndinfo\chatwndinfo.lub                    1.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\chatwndinfo\chatwndinfo_f.lub                  1.8     6          COMPLETO                  IDENTICO
+luafiles514 original\lua files\common.lub                                     1.4     6          COMPLETO                  IDENTICO
+luafiles514 original\lua files\damageskin\damageskininfo_data.lub             1.9     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\damageskin\damageskininfo_enus.lub             0.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\damageskin\damageskininfo_eses.lub             0.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\damageskin\damageskininfo_f.lub                1.0     5          COMPLETO                  IDENTICO
+luafiles514 original\lua files\damageskin\damageskininfo_ptbr.lub             0.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\damageskin\damageskinlist.lub                  0.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\accessoryid.lub                     174.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\accname.lub                         250.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\accname_eng.lub                      65.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\accname_f.lub                         0.7     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\addrandomoption_f.lub                 1.0     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\addrandomoptionnametable.lub         25.2     1          COMPLETO                  IDENTICO
+…afiles514 original\lua files\datainfo\addrandomoptionnametable_enus.lub     26.9     1          COMPLETO                  IDENTICO
+…afiles514 original\lua files\datainfo\addrandomoptionnametable_eses.lub     27.8     1          COMPLETO                  IDENTICO
+…afiles514 original\lua files\datainfo\addrandomoptionnametable_ptbr.lub     25.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\changedirectorylist.lub               1.7     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\checkattendance.lub                   2.1     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\enumvar.lub                          20.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\jobidentity.lub                     223.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\jobname.lub                         368.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\jobname_f.lub                         3.4    13          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\kaframovemapservicelist.lub           1.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\kaframovemapservicelist_f.lub         1.1     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineddukddakbox.lub               126.0     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineddukddakbox_data.lub          152.9     8          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineddukddakbox_enus.lub            7.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineddukddakbox_eses.lub            7.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineddukddakbox_ptbr.lub            7.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineupgradebox.lub                246.2     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineupgradebox_data.lub           259.3     8          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineupgradebox_enus.lub            11.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineupgradebox_eses.lub            12.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\lapineupgradebox_ptbr.lub            11.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\npcidentity.lub                     283.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\npclocationradius.lub                 0.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\npclocationradius_f.lub               0.3     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\pcjobname.lub                         0.4     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\pcjobnamegender.lub                  17.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\pcjobnamegender_enus.lub             14.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\pcjobnamegender_eses.lub             17.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\pcjobnamegender_f.lub                 7.0     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\pcjobnamegender_ptbr.lub             17.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\petinfo.lub                          48.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\questinfo_f.lub                       3.8     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\shadowtable.lub                      55.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\shadowtable_f.lub                     0.3     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\skilldescript.lub                   605.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\spriterobeid.lub                     17.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\spriterobename.lub                   43.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\spriterobename_f.lub                  1.0     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\tb_cashshop_banner.lub                1.9     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\tb_checkattendance_banner.lub         0.8     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\tb_layer_priority.lub                55.6     5          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\titletable.lub                        1.5     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\titletable_enus.lub                   2.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\titletable_eses.lub                   1.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\titletable_ptbr.lub                   2.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\weapontable.lub                      12.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\datainfo\weapontable_f.lub                     1.5     6          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@4cdn.lub                          1.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@4igd.lub                          1.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@4inq.lub                         15.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@4mag.lub                         18.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@4tro.lub                         17.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@4win.lub                         15.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@adv.lub                         138.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@advs.lub                        138.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@bamn.lub                         30.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@ch_t.lub                        344.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@ch_u.lub                         82.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@cor.lub                          18.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@crd.lub                          38.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@def03.lub                        13.4     -             TEXTO                         -
+luafiles514 original\lua files\effecttool\1@dth1.lub                         34.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@dth2.lub                         34.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@dth3.lub                         10.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@eom.lub                          65.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@exds.lub                         23.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@exhn.lub                        100.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@exnw.lub                         27.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@exse.lub                         24.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@exsh.lub                         54.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@exsr.lub                         22.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@ge_sn.lub                         3.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@ghg.lub                           4.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@gl_prq.lub                      143.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@gol1.lub                         15.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@gol2.lub                         29.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@halo.lub                         31.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@herbs.lub                        45.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@infi.lub                        108.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@iwp.lub                         121.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@jorchs.lub                       12.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@jorlab.lub                        6.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@jtb.lub                          28.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@lab.lub                          16.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@lost.lub                         34.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@ma_b.lub                         17.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@mir.lub                          13.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@mjo1.lub                          9.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@mjo2.lub                         94.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@nyr.lub                           0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@oz.lub                           16.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@pbs.lub                         260.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@pop1.lub                         15.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@pop3.lub                         39.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@slw.lub                          96.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@soul.lub                         54.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@spa2.lub                         38.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@sthb.lub                         61.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@sthc.lub                         10.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@sthd.lub                         11.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@swat.lub                         53.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@tcamp.lub                         0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@tnm1.lub                          0.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@tnm2.lub                          6.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@tnm3.lub                          1.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@vrsn.lub                         39.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\1@whl.lub                          37.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\2@ch_t.lub                         10.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\2@exds.lub                         27.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\2@mir.lub                          13.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\2@nyr.lub                          39.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\3@ch_t.lub                        102.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\abyss_04.lub                       72.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\air_if.lub                         37.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_2whs01.lub                      25.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_2whs02.lub                      56.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_bath.lub                        29.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_in01.lub                        40.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_lib.lub                         18.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_lost.lub                        34.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_maison.lub                      25.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_pw01.lub                       141.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_pw02.lub                        47.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ba_pw03.lub                       158.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\bl_death.lub                        6.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\bl_grass.lub                        4.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\bl_ice.lub                         39.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\bl_lava.lub                        61.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\brasilis.lub                      213.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\clb_kuma.lub                       17.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\clock_01.lub                       83.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\comodo.lub                          2.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\effectfunc.lub                     15.1     9          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\effectmsgid.lub                     2.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\effecttoolutil.lub                  8.6     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\effecttoolutil_ver_2.lub            0.6     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ein_dun03.lub                     144.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\forcerendereffect.lub               2.1     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\gef_f10_a.lub                       0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\gef_f10_b.lub                       0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\gef_f10_c.lub                       0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\gw_fild01.lub                      15.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\gw_fild02.lub                      44.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\har_in01.lub                        7.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\harboro1.lub                       25.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\harboro2.lub                        0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\icas_in.lub                        38.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\icas_in2.lub                        0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\icecastle.lub                      46.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\iz_d04_i.lub                       34.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\iz_d05_i.lub                       62.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\job4_bio.lub                        2.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\job4_mag.lub                       18.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\job4_tro.lub                        4.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_ab01.lub                       89.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_ab02.lub                       40.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_back1.lub                     121.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_back2.lub                     110.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_back3.lub                      62.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_dun01.lub                      68.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_dun02.lub                      40.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_dun03.lub                       7.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_nest.lub                       12.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_que.lub                        40.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\jor_tail.lub                       62.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasa_dun01.lub                     73.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasa_dun02.lub                    115.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasa_dun03.lub                    170.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasa_dun_q.lub                    170.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasa_fild01.lub                     0.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasa_sea.lub                       54.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\lasagna.lub                        12.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\ma_scene01.lub                     21.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\mag_dun03.lub                      59.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\malangdo.lub                        2.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\moc_para0a.lub                      0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\moc_para0b.lub                      0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\moc_para0c.lub                      0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\moro_cav.lub                       14.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\moro_vol.lub                        1.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\morocc.lub                         50.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\odin_past.lub                      19.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\orcsdun01_a.lub                     0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\orcsdun01_b.lub                     0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\orcsdun01_c.lub                     0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\oz_dun01.lub                       16.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\oz_dun02.lub                       75.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\paramk.lub                          5.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\pay_d03_i.lub                      43.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\pay_mk.lub                         47.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prontera.lub                        2.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_cas.lub                        42.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_cas_q.lub                       5.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_church.lub                      8.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_elib.lub                       10.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_in.lub                          9.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_lib.lub                         1.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_lib_q.lub                       1.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_mk.lub                          0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_mk_a.lub                        0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_mz03_i.lub                     69.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_prison.lub                     31.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\prt_q.lub                          16.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\pub_cat.lub                        24.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\que_swat.lub                       53.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\que_thr.lub                         0.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\rebel_in.lub                       21.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\rockrdg1.lub                       58.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\rockrdg2.lub                       59.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\sec_in03.lub                        4.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\slabw01.lub                       114.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\sp_cor.lub                         18.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\sp_rudus.lub                       25.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\sp_rudus2.lub                      33.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\sp_rudus3.lub                      34.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\star_frst.lub                      11.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\tur_d03_i.lub                      52.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\tur_d04_i.lub                      46.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\verus01.lub                        50.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\verus03.lub                        15.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\effecttool\wolfvill.lub                      109.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\emotion\emotionlist.lub                       17.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\emotion\emotionlist_f.lub                      2.6     9          COMPLETO                  IDENTICO
+luafiles514 original\lua files\enchant\enchantlist.lub                      473.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\enchant\enchantlist_f.lub                     28.8    26          COMPLETO                  IDENTICO
+luafiles514 original\lua files\entryqueue\entryqueuelist.lub                  2.4     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\entryqueue\forcerendereffect.lub               2.5     2          COMPLETO                  IDENTICO
+…files514 original\lua files\equipmentproperties\equipmentproperties.lub   6095.4  9345          COMPLETO                  IDENTICO
+…514 original\lua files\equipmentproperties\equipmentpropertiesorder.lub    100.8     2          COMPLETO                  IDENTICO
+…riginal\lua files\equipmentproperties\equipmentpropertiesorder_data.lub     83.6     3          COMPLETO                  IDENTICO
+…riginal\lua files\equipmentproperties\equipmentpropertiesorder_enus.lub     26.6     1          COMPLETO                  IDENTICO
+…riginal\lua files\equipmentproperties\equipmentpropertiesorder_eses.lub     26.2     1          COMPLETO                  IDENTICO
+…riginal\lua files\equipmentproperties\equipmentpropertiesorder_ptbr.lub     24.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\externalsettings.lub                           3.1     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\hateffectinfo\effecthatitemtable.lub           2.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\hateffectinfo\footprinteffectinfo.lub          6.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\hateffectinfo\hateffect_f.lub                  7.7    26          COMPLETO                  IDENTICO
+luafiles514 original\lua files\hateffectinfo\hateffectids.lub                16.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\hateffectinfo\hateffectinfo.lub               35.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\hotkey.lub                                    29.6    18          COMPLETO                  IDENTICO
+luafiles514 original\lua files\itemdbnametbl.lub                            121.5     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\itemreform\itemreformsystem.lub              116.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\itemreform\itemreformsystem_data.lub         193.5     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\itemreform\itemreformsystem_enus.lub          70.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\itemreform\itemreformsystem_eses.lub          71.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\itemreform\itemreformsystem_ptbr.lub          70.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\jobidentity.lub                              196.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\jobname.lub                                  241.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\mapskydata\mapskydata.lub                     17.3     9          COMPLETO                  IDENTICO
+luafiles514 original\lua files\msgstring_br.lub                              33.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\msgstring_enus.lub                            34.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\msgstring_eses.lub                            37.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\msgstring_ptbr.lub                            33.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_f.lub                          6.6     -             TEXTO                         -
+luafiles514 original\lua files\navigation\navi_link_br.lub                  548.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_linkdistance_br.lub         1561.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_map_br.lub                    65.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_mob_br.lub                   275.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_npc_br.lub                   854.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_npcdistance_br.lub          3207.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_picknpc_br.lub                10.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\navigation\navi_scroll_br.lub                  0.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\newskillinfo\jobinheritlist.lub               16.0     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\newskillinfo\skillinfo_f.lub                  10.0    19          COMPLETO                  IDENTICO
+luafiles514 original\lua files\npcidentity.lub                              184.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\offsetitempos\offsetitempos.lub               13.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\offsetitempos\offsetitempos_f.lub              3.2     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\cmdinfo.lub                         3.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\gamesettings.lub                   16.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\gamesettings_data.lub              11.9     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\gamesettings_enus.lub               6.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\gamesettings_eses.lub               6.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\gamesettings_ptbr.lub               6.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\optioninfo_f.lub                    2.8     6          COMPLETO                  IDENTICO
+luafiles514 original\lua files\optioninfo\uiinfo_f.lub                        1.3     5          COMPLETO                  IDENTICO
+…s514 original\lua files\probabilityinfo\offsetitempos\offsetitempos.lub     13.5     1          COMPLETO                  IDENTICO
+…14 original\lua files\probabilityinfo\offsetitempos\offsetitempos_f.lub      3.2     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\probabilityinfo\packageitem.lub             1325.6     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\probabilityinfo\simplecashshopscript.lub       7.6     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\quest\epquest\ep_141quest_list.lub            13.5     -             TEXTO                         -
+…afiles514 original\lua files\quest\epquest\questinfo\epsoid141_list.lub     53.3     -             TEXTO                         -
+…4 original\lua files\quest\localquest\local_begintutorialquest_list.lub      0.6     -             TEXTO                         -
+…files514 original\lua files\quest\localquest\local_dewataquest_list.lub      3.8     -             TEXTO                         -
+…files514 original\lua files\quest\localquest\local_malayaquest_list.lub     17.7     -             TEXTO                         -
+… original\lua files\quest\localquest\questinfo\l_begintutorial_list.lub      1.3     -             TEXTO                         -
+…iles514 original\lua files\quest\localquest\questinfo\l_dewata_list.lub     19.6     -             TEXTO                         -
+…iles514 original\lua files\quest\localquest\questinfo\l_malaya_list.lub     72.4     -             TEXTO                         -
+luafiles514 original\lua files\quest\quest_function.lub                       5.9     -             TEXTO                         -
+luafiles514 original\lua files\ridingspreditinfo\ridingspreditinfo.lub        2.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\ridingspreditinfo\ridingspreditinfo_f.lub      9.2    14          COMPLETO                  IDENTICO
+luafiles514 original\lua files\seekparty\party_booking_config.lub            15.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\seekparty\party_booking_function.lub           3.0    11          COMPLETO                  IDENTICO
+luafiles514 original\lua files\selectpackage\selectpackageitem.lub           48.2     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\service_brazil\externalsettings_br.lub         3.0     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\signboardlist.lub                            102.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\signboardlist_data.lub                       109.9     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\signboardlist_enus.lub                         7.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\signboardlist_eses.lub                         7.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\signboardlist_f.lub                            1.4     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\signboardlist_ptbr.lub                         7.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skilleffectinfo\actorstate.lub                 1.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skilleffectinfo\effectid.lub                   4.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skilleffectinfo\skilleffectinfo_f.lub          3.9    14          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skilleffectinfo\skilleffectinfolist.lub       10.1     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\jobinheritlist.lub                 22.3     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skilldelaylist.lub                290.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skilldescript.lub                 866.6     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillid.lub                        94.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillinfo_f.lub                    10.6    21          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillinfolist.lub                 534.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillinfolist_data.lub            487.9     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillinfolist_enus.lub            142.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillinfolist_eses.lub            146.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skillinfolist_ptbr.lub            145.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\skillinfoz\skilltreeview.lub                  75.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\2dlayerdir_f.lub                   9.6     -             TEXTO                         -
+luafiles514 original\lua files\spreditinfo\_2dlayer_headtobody.lub         1087.0     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\_new_2dlayerdir_f.lub             14.6     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\_new_biglayerdir_female.lub      437.4     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\_new_biglayerdir_male.lub        391.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\_new_smalllayerdir_female.lub     36.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\_new_smalllayerdir_male.lub       34.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\biglayerdir_female.lub           173.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\biglayerdir_male.lub             168.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\reversedrawrobe.lub                0.6     3          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\smalllayerdir_female.lub          34.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\smalllayerdir_male.lub            34.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\spreditinfo_f.lub                  2.8     7          COMPLETO                  IDENTICO
+luafiles514 original\lua files\spreditinfo\spriteeditrobe.lub                 1.0     5          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\efstids.lub                         68.9     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconimginfo.lub                38.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconinfo.lub                  199.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconinfo_data.lub             130.2     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconinfo_enus.lub             158.8     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconinfo_eses.lub             164.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconinfo_f.lub                 17.7     9          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stateicon\stateiconinfo_ptbr.lub             160.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stylingshop\stylingshopinfo.lub                5.7     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\stylingshop\stylingshopinfo_f.lub              8.3    22          COMPLETO                  IDENTICO
+luafiles514 original\lua files\transparentitem\transparentitem.lub            7.0     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\transparentitem\transparentitem_f.lub          0.5     2          COMPLETO                  IDENTICO
+luafiles514 original\lua files\wndinfo.lub                                    4.3     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_enus.lub          23.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_eses.lub          23.3     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_f.lub              1.3     4          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_info.lub           8.7    16          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_language.lub      21.9     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_list.lub           1.2     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_ptbr.lub          22.5     1          COMPLETO                  IDENTICO
+luafiles514 original\lua files\worldviewdata\worldviewdata_table.lub         57.8     1          COMPLETO                  IDENTICO
+qualityanalysistool\qatool.lub                                                1.9     8          COMPLETO                  IDENTICO
+qualityanalysistool\qatool_itempack.lub                                       0.6     2          COMPLETO                  IDENTICO
+qualityanalysistool\qatool_recall.lub                                         0.5     2          COMPLETO                  IDENTICO
+qualityanalysistool\qatoolchangejob.lub                                       9.4    12          COMPLETO                  IDENTICO
+qualityanalysistool\qatooletc.lub                                             1.5     2          COMPLETO                  IDENTICO
+qualityanalysistool\qatoolitemdbnametbl.lub                                1849.0     1          COMPLETO                  IDENTICO
+qualityanalysistool\qatooljobnametbl.lub                                     26.6     2          COMPLETO                  IDENTICO
+qualityanalysistool\qatooljobtree.lub                                         8.7     3          COMPLETO                  IDENTICO
+qualityanalysistool\qatoolmenu.lub                                            0.3     2          COMPLETO                  IDENTICO
+qualityanalysistool\qatoolsample.lub                                          0.2     1          COMPLETO                  IDENTICO
+
+── 9. TEXTO QUE NO COMPILA ───────────────────────────────────────────────────
+archivo                                                                       KB  error / línea
+GRF 2\luafiles514\lua files\npcidentity.lub                                  2.4  dec:5: unexpected symbol near '='
+                                                                                 línea 5: JT_EP14_MORS_BOSSB			= 3000,
+
+── 10. TEXTO DE GRF EDITOR QUE COMPILA ───────────────────────────────────────
+Ninguno.
+
+Fin del reporte.

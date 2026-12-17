@@ -1,0 +1,198 @@
+==============================================================================
+REPORTE DE PRUEBA MASIVA — LUB parser / disassembler / decompilador
+==============================================================================
+Fecha          : 2026-12-17 08:59:31
+Carpeta        : luafiles 2007
+Python         : 3.14.3 (Windows)
+Recompilado    : sí (lupa / Lua 5.1; los .lub 5.0 solo se validan por sintaxis) + luac 5.0 externo: luac.exe
+Nombres        : --names ACTIVO (nombres sugeridos en bucles for..in pairs/ipairs; heuristica, no los originales)
+Procesos/Límite: 2 / 120s por archivo
+Duración total : 21.1s
+
+Cómo leer este reporte:
+  COMPLETO    = todas las funciones se reconstruyeron;  PARCIAL = alguna quedó como comentario
+  IDENTICO    = el Lua decompilado, recompilado, da el mismo bytecode (constantes comparadas por valor)
+  SINTAXIS_OK = (archivos Lua 5.0) el Lua generado es sintácticamente válido; sin luac 5.0 no se compara el bytecode
+  ESTRUCTURA  = mismo código salvo números de registro, y el flujo de datos se VERIFICÓ idéntico (equivalente)
+  ESTRUCTURA_SOSPECHOSA   = solo cambian registros, pero alguna lectura recibe valores de OTRAS instrucciones: revisar
+  ESTRUCTURA_SIN_VERIFICAR = solo cambian registros; no se pudo analizar el flujo de datos (función muy grande, etc.)
+  DIFIERE     = el bytecode recompilado es distinto: revisar (puede ser equivalente, p.ej. un temporal)
+  NO_COMPILA  = el Lua generado tiene un error de sintaxis -> es un BUG del decompilador
+  Modo 'sin_debug' = se ignoran los nombres de locales (así vienen la mayoría de los .lub de RO)
+
+── 1. ARCHIVOS ──────────────────────────────────────────────────────────────
+Total analizados : 81
+  BYTECODE          : 63
+    Lua 5.0         : 3
+    Lua 5.1         : 60
+  TEXTO             : 18
+    .lua fuente     : 11
+    .lub que es texto: 7
+    de GRF Editor   : 6   (texto generado por el decompilador de GRF Editor)
+    no compila      : 1
+  PARSE_ERROR       : 0
+  BINARIO/OTRO      : 0
+
+── 2. PARSER Y DISASSEMBLER (solo bytecode) ─────────────────────────────────
+Parseados OK           : 63
+Disassembly con error  : 0
+Con opcodes desconocidos: 0
+Con bytes sobrantes    : 2
+         437 bytes  data\luafiles514\lua files\stateicon\efstids.lub
+         659 bytes  data\luafiles514\lua files\stateicon\stateiconimginfo.lub
+Con debug info (locales): 22 / 63
+Con line info           : 63 / 63
+Cabeceras encontradas:
+      60  Lua 5.1 int=4 size_t=4 instr=4 num=8
+       3  Lua 5.0 int=4 size_t=4 instr=4 num=8
+Funciones totales: 199   instrucciones: 435,005   constantes: 84,471
+
+── 3. DECOMPILACIÓN ─────────────────────────────────────────────────────────
+Modo 'normal' — con debug info si existe  [63 archivos]
+   Archivos completos (0 funciones fallidas):    63  100.0%
+   Archivos parciales                       :     0    0.0%
+   Archivos con fallo total (main)          :     0    0.0%
+   Excepciones inesperadas (BUG)            :     0
+   Funciones reconstruidas                  : 199 / 199  100.0%
+   Recompilado y comparado con el original:
+      IDENTICO                :    63  bytecode idéntico
+
+Modo 'sin_debug' — IGNORANDO debug info (como en archivos stripped)  [22 archivos]
+   Archivos completos (0 funciones fallidas):    22  100.0%
+   Archivos parciales                       :     0    0.0%
+   Archivos con fallo total (main)          :     0    0.0%
+   Excepciones inesperadas (BUG)            :     0
+   Funciones reconstruidas                  : 155 / 155  100.0%
+   Recompilado y comparado con el original:
+      IDENTICO                :    22  bytecode idéntico
+
+── 4. CAUSAS DE FUNCIONES NO RECONSTRUIDAS (todas, modo 'normal') ────────────
+Ninguna: todas las funciones se reconstruyeron.
+
+── 5. DESGLOSE POR CARPETA (modo 'normal') ───────────────────────────────────
+carpeta                      archivos completos  parcial  otros
+client folder                       8         0        0      8
+data                               73        63        0     10
+
+── 6. RENDIMIENTO ───────────────────────────────────────────────────────────
+Más lentos en decompilar:
+      0.57s      333.1 KB  data\luafiles514\default\lua files\skillinfoz\skillinfolist.lub
+      0.53s      333.1 KB  data\luafiles514\german\lua files\skillinfoz\skillinfolist.lub
+      0.53s      333.1 KB  data\luafiles514\turkish\lua files\skillinfoz\skillinfolist.lub
+      0.49s      333.1 KB  data\luafiles514\french\lua files\skillinfoz\skillinfolist.lub
+      0.47s      333.1 KB  data\luafiles514\lua files\skillinfoz\skillinfolist.lub
+      0.44s      333.1 KB  data\luafiles514\english\lua files\skillinfoz\skillinfolist.lub
+      0.37s      587.5 KB  data\luafiles514\german\lua files\skillinfoz\skilldescript.lub
+      0.33s      167.6 KB  data\luafiles514\lua files\spreditinfo\biglayerdir_female.lub
+Más grandes:
+       587.5 KB      1 funciones  data\luafiles514\german\lua files\skillinfoz\skilldescript.lub
+       557.4 KB      1 funciones  data\luafiles514\default\lua files\skillinfoz\skilldescript.lub
+       483.1 KB      1 funciones  data\luafiles514\english\lua files\skillinfoz\skilldescript.lub
+       483.1 KB      1 funciones  data\luafiles514\lua files\skillinfoz\skilldescript.lub
+       483.1 KB      1 funciones  data\luafiles514\turkish\lua files\skillinfoz\skilldescript.lub
+
+── 7. ARCHIVOS CON PROBLEMAS (detalle) ───────────────────────────────────────
+Ninguno.
+(Además, 1 archivo(s) de texto no compilan: ver la sección 9.)
+
+── 8. LISTADO COMPLETO ───────────────────────────────────────────────────────
+archivo                                                                    KB  func   estado (normal)                   recomp.
+client folder\AI\AI.lua                                                  13.7     -             TEXTO                         -
+client folder\AI\Const.lua                                                3.0     -             TEXTO                         -
+client folder\AI\USER_AI\AI.lua                                          17.5     -             TEXTO                         -
+client folder\AI\USER_AI\Const.lua                                        3.0     -             TEXTO                         -
+client folder\AI\USER_AI\MyFunc.lua                                       3.7     -             TEXTO                         -
+client folder\AI\USER_AI\Options.lua                                      1.9     -             TEXTO                         -
+client folder\AI\USER_AI\Util.lua                                         2.6     -             TEXTO                         -
+client folder\AI\Util.lua                                                 2.6     -             TEXTO                         -
+data\ai\ai.lua                                                           13.7     -             TEXTO                         -
+data\ai\const.lua                                                         2.4     -             TEXTO                         -
+data\ai\util.lua                                                          2.6     -             TEXTO                         -
+data\lua files\emotionlist.lub                                           20.0     8          COMPLETO                  IDENTICO
+data\lua files\hotkey.lub                                                12.1    11          COMPLETO                  IDENTICO
+data\lua files\wndinfo.lub                                                1.9     4          COMPLETO                  IDENTICO
+data\luafiles514\default\lua files\msgstring_fr.lub                      30.2     1          COMPLETO                  IDENTICO
+data\luafiles514\default\lua files\skillinfoz\skilldescript.lub         557.4     1          COMPLETO                  IDENTICO
+data\luafiles514\default\lua files\skillinfoz\skillinfolist.lub         333.1     1          COMPLETO                  IDENTICO
+data\luafiles514\default\lua files\stateicon\stateiconinfo.lub           79.5     1          COMPLETO                  IDENTICO
+data\luafiles514\english\lua files\msgstring_fr.lub                      29.5     1          COMPLETO                  IDENTICO
+data\luafiles514\english\lua files\skillinfoz\skilldescript.lub         483.1     1          COMPLETO                  IDENTICO
+data\luafiles514\english\lua files\skillinfoz\skillinfolist.lub         333.1     1          COMPLETO                  IDENTICO
+data\luafiles514\english\lua files\stateicon\stateiconinfo.lub           81.1     1          COMPLETO                  IDENTICO
+data\luafiles514\french\lua files\skillinfoz\skillinfolist.lub          333.1     1          COMPLETO                  IDENTICO
+data\luafiles514\german\lua files\msgstring_fr.lub                       29.9     1          COMPLETO                  IDENTICO
+data\luafiles514\german\lua files\skillinfoz\skilldescript.lub          587.5     1          COMPLETO                  IDENTICO
+data\luafiles514\german\lua files\skillinfoz\skillinfolist.lub          333.1     1          COMPLETO                  IDENTICO
+data\luafiles514\german\lua files\stateicon\stateiconinfo.lub            88.9     -             TEXTO                         -
+data\luafiles514\lua files\admin\pcidentity.lub                           4.1     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\chatwndinfo\chatwndinfo.lub                    1.1     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\chatwndinfo\chatwndinfo_f.lub                  1.7     6          COMPLETO                  IDENTICO
+data\luafiles514\lua files\common.lub                                     1.4     6          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\accessoryid.lub                      36.7     -             TEXTO                         -
+data\luafiles514\lua files\datainfo\accname.lub                          61.1     -             TEXTO                         -
+data\luafiles514\lua files\datainfo\accname_f.lub                         0.7     3          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\changedirectorylist.lub               1.7     2          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\jobidentity.lub                     177.6     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\jobname.lub                         206.7     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\jobname_f.lub                         2.3     8          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\kaframovemapservicelist.lub           1.7     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\kaframovemapservicelist_f.lub         1.1     3          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\npcidentity.lub                     157.3     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\npclocationradius.lub                 0.5     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\npclocationradius_f.lub               0.4     2          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\pcjobnamegender_f.lub                 5.8     3          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\petinfo.lub                          12.5     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\datainfo\spriterobeid.lub                      0.3     -             TEXTO                         -
+data\luafiles514\lua files\datainfo\spriterobename.lub                    0.7     -             TEXTO                         -
+data\luafiles514\lua files\datainfo\spriterobename_f.lub                  1.3     -             TEXTO                         -
+data\luafiles514\lua files\effecttool\effecttoolutil.lub                  8.6     7          COMPLETO                  IDENTICO
+data\luafiles514\lua files\emotion\emotionlist.lub                       17.6     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\emotion\emotionlist_f.lub                      2.5     9          COMPLETO                  IDENTICO
+data\luafiles514\lua files\hotkey.lub                                    21.0    13          COMPLETO                  IDENTICO
+data\luafiles514\lua files\msgstring_fr.lub                              29.5     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\optioninfo\cmdinfo.lub                         3.0     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\optioninfo\optioninfo.lub                      3.5     -             TEXTO                         -
+data\luafiles514\lua files\optioninfo\optioninfo_f.lub                    2.8     6          COMPLETO                  IDENTICO
+data\luafiles514\lua files\ridingspreditinfo\ridingspreditinfo.lub        2.5     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\ridingspreditinfo\ridingspreditinfo_f.lub      9.2    14          COMPLETO                  IDENTICO
+data\luafiles514\lua files\seekparty\party_booking_config.lub            15.8     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\seekparty\party_booking_function.lub           3.0    11          COMPLETO                  IDENTICO
+data\luafiles514\lua files\skillinfoz\jobinheritlist.lub                 16.2     3          COMPLETO                  IDENTICO
+data\luafiles514\lua files\skillinfoz\skilldescript.lub                 483.1     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\skillinfoz\skillid.lub                        52.6     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\skillinfoz\skillinfo_f.lub                     7.9    14          COMPLETO                  IDENTICO
+data\luafiles514\lua files\skillinfoz\skillinfolist.lub                 333.1     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\skillinfoz\skilltreeview.lub                  47.8     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\spreditinfo\2dlayerdir_f.lub                  10.9     5          COMPLETO                  IDENTICO
+data\luafiles514\lua files\spreditinfo\biglayerdir_female.lub           167.6     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\spreditinfo\biglayerdir_male.lub             163.1     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\spreditinfo\smalllayerdir_female.lub          34.8     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\spreditinfo\smalllayerdir_male.lub            33.9     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\spreditinfo\spreditinfo_f.lub                  2.9     7          COMPLETO                  IDENTICO
+data\luafiles514\lua files\stateicon\efstids.lub                         34.7     2          COMPLETO                  IDENTICO
+data\luafiles514\lua files\stateicon\stateiconimginfo.lub                 2.4     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\stateicon\stateiconinfo.lub                   81.1     1          COMPLETO                  IDENTICO
+data\luafiles514\lua files\stateicon\stateiconinfo_f.lub                 17.7     9          COMPLETO                  IDENTICO
+data\luafiles514\lua files\wndinfo.lub                                    4.3     4          COMPLETO                  IDENTICO
+data\luafiles514\turkish\lua files\msgstring_fr.lub                      29.0     1          COMPLETO                  IDENTICO
+data\luafiles514\turkish\lua files\skillinfoz\skilldescript.lub         483.1     1          COMPLETO                  IDENTICO
+data\luafiles514\turkish\lua files\skillinfoz\skillinfolist.lub         333.1     1          COMPLETO                  IDENTICO
+data\luafiles514\turkish\lua files\stateicon\stateiconinfo.lub           81.1     1          COMPLETO                  IDENTICO
+
+── 9. TEXTO QUE NO COMPILA ───────────────────────────────────────────────────
+archivo                                                                   KB  error / línea
+data\luafiles514\lua files\datainfo\accname.lub                         61.1  dec:28: unfinished string near '"_-,'
+                                                                             línea 28: [ACCESSORY_IDs.ACCESSORY_GOGGLES] = "_-,
+                                                                             (generado por GRF Editor: strings dañadas, el original no se puede recuperar de este texto)
+
+── 10. TEXTO DE GRF EDITOR QUE COMPILA ───────────────────────────────────────
+Compilan, pero los generó el decompilador de GRF Editor, no son el original de Gravity: puede haber cadenas con '?'
+donde no supo convertir un carácter. 'líneas con ?' es una cuenta aproximada (líneas con una '?' dentro de una cadena).
+archivo                                                                   KB  líneas con ?      de  primera línea afectada
+data\luafiles514\lua files\datainfo\accessoryid.lub                     36.7             0    1199  -
+data\luafiles514\lua files\datainfo\spriterobeid.lub                     0.3             0      14  -
+data\luafiles514\lua files\datainfo\spriterobename.lub                   0.7             2      20  [SPRITE_ROBE_IDs.ROBE_WINGS] = "A¥ì¡íc©ø?¡Æ©ø",
+data\luafiles514\lua files\datainfo\spriterobename_f.lub                 1.3             0      49  -
+data\luafiles514\lua files\optioninfo\optioninfo.lub                     3.5             0     144  -
+
+Fin del reporte.

@@ -1,0 +1,135 @@
+==============================================================================
+REPORTE DE PRUEBA MASIVA — LUB parser / disassembler / decompilador
+==============================================================================
+Fecha          : 2026-12-17 09:08:15
+Carpeta        : luafiGSF 2026
+Python         : 3.14.3 (Windows)
+Recompilado    : sí (lupa / Lua 5.1; los .lub 5.0 solo se validan por sintaxis) + luac 5.0 externo: luac.exe
+Nombres        : --names ACTIVO (nombres sugeridos en bucles for..in pairs/ipairs; heuristica, no los originales)
+Procesos/Límite: 2 / 120s por archivo
+Duración total : 64.8s
+
+Cómo leer este reporte:
+  COMPLETO    = todas las funciones se reconstruyeron;  PARCIAL = alguna quedó como comentario
+  IDENTICO    = el Lua decompilado, recompilado, da el mismo bytecode (constantes comparadas por valor)
+  SINTAXIS_OK = (archivos Lua 5.0) el Lua generado es sintácticamente válido; sin luac 5.0 no se compara el bytecode
+  ESTRUCTURA  = mismo código salvo números de registro, y el flujo de datos se VERIFICÓ idéntico (equivalente)
+  ESTRUCTURA_SOSPECHOSA   = solo cambian registros, pero alguna lectura recibe valores de OTRAS instrucciones: revisar
+  ESTRUCTURA_SIN_VERIFICAR = solo cambian registros; no se pudo analizar el flujo de datos (función muy grande, etc.)
+  DIFIERE     = el bytecode recompilado es distinto: revisar (puede ser equivalente, p.ej. un temporal)
+  NO_COMPILA  = el Lua generado tiene un error de sintaxis -> es un BUG del decompilador
+  Modo 'sin_debug' = se ignoran los nombres de locales (así vienen la mayoría de los .lub de RO)
+
+── 1. ARCHIVOS ──────────────────────────────────────────────────────────────
+Total analizados : 38
+  BYTECODE          : 38
+    Lua 5.1         : 38
+  TEXTO             : 0
+  PARSE_ERROR       : 0
+  BINARIO/OTRO      : 0
+
+── 2. PARSER Y DISASSEMBLER (solo bytecode) ─────────────────────────────────
+Parseados OK           : 38
+Disassembly con error  : 0
+Con opcodes desconocidos: 0
+Con bytes sobrantes    : 0
+Con debug info (locales): 9 / 38
+Con line info           : 38 / 38
+Cabeceras encontradas:
+      38  Lua 5.1 int=4 size_t=4 instr=4 num=8
+Funciones totales: 12,999   instrucciones: 2,180,618   constantes: 314,929
+
+── 3. DECOMPILACIÓN ─────────────────────────────────────────────────────────
+Modo 'normal' — con debug info si existe  [38 archivos]
+   Archivos completos (0 funciones fallidas):    38  100.0%
+   Archivos parciales                       :     0    0.0%
+   Archivos con fallo total (main)          :     0    0.0%
+   Excepciones inesperadas (BUG)            :     0
+   Funciones reconstruidas                  : 12,999 / 12,999  100.0%
+   Recompilado y comparado con el original:
+      IDENTICO                :    38  bytecode idéntico
+
+Modo 'sin_debug' — IGNORANDO debug info (como en archivos stripped)  [9 archivos]
+   Archivos completos (0 funciones fallidas):     9  100.0%
+   Archivos parciales                       :     0    0.0%
+   Archivos con fallo total (main)          :     0    0.0%
+   Excepciones inesperadas (BUG)            :     0
+   Funciones reconstruidas                  : 12,969 / 12,969  100.0%
+   Recompilado y comparado con el original:
+      IDENTICO                :     9  bytecode idéntico
+
+── 4. CAUSAS DE FUNCIONES NO RECONSTRUIDAS (todas, modo 'normal') ────────────
+Ninguna: todas las funciones se reconstruyeron.
+
+── 5. DESGLOSE POR CARPETA (modo 'normal') ───────────────────────────────────
+carpeta                      archivos completos  parcial  otros
+luafiles514                        38        38        0      0
+
+── 6. RENDIMIENTO ───────────────────────────────────────────────────────────
+Más lentos en decompilar:
+     13.07s     8586.4 KB  luafiles514\lua files\equipmentproperties\equipmentproperties.lub
+      8.31s     2494.4 KB  luafiles514\lua files\navigation\navi_npcdistance_krpri.lub
+      5.07s     2863.8 KB  luafiles514\lua files\probabilityinfo\packageitem.lub
+      3.09s     1350.0 KB  luafiles514\lua files\navigation\navi_linkdistance_krpri.lub
+      3.04s     1820.8 KB  luafiles514\lua files\enchant\enchantlist.lub
+      1.25s      656.7 KB  luafiles514\lua files\navigation\navi_npc_krpri.lub
+      1.08s      663.6 KB  luafiles514\lua files\itemreform\itemreformsystem.lub
+      1.01s      557.7 KB  luafiles514\lua files\navigation\navi_link_krpri.lub
+Más grandes:
+      8586.4 KB  12948 funciones  luafiles514\lua files\equipmentproperties\equipmentproperties.lub
+      2863.8 KB      2 funciones  luafiles514\lua files\probabilityinfo\packageitem.lub
+      2494.4 KB      1 funciones  luafiles514\lua files\navigation\navi_npcdistance_krpri.lub
+      1820.8 KB      1 funciones  luafiles514\lua files\enchant\enchantlist.lub
+      1350.0 KB      1 funciones  luafiles514\lua files\navigation\navi_linkdistance_krpri.lub
+
+── 7. ARCHIVOS CON PROBLEMAS (detalle) ───────────────────────────────────────
+Ninguno.
+
+── 8. LISTADO COMPLETO ───────────────────────────────────────────────────────
+archivo                                                                 KB  func   estado (normal)                   recomp.
+luafiles514\lua files\adventureguide\availablejoblist.lub            294.1     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\accessoryid.lub                       175.6     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\accname.lub                           252.0     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\jobname.lub                           390.2     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\npcidentity.lub                       295.6     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\shadowtable.lub                        77.3     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\spriterobeid.lub                       17.7     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\spriterobename.lub                     43.7     1          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\spriterobename_f.lub                    2.2     8          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\tb_cashshop_banner.lub                  2.0     2          COMPLETO                  IDENTICO
+luafiles514\lua files\datainfo\tb_stoveshop_banner.lub                 2.7     2          COMPLETO                  IDENTICO
+luafiles514\lua files\effecttool\pay_mk.lub                           47.6     1          COMPLETO                  IDENTICO
+luafiles514\lua files\effecttool\vr_prtd03.lub                         0.2     1          COMPLETO                  IDENTICO
+luafiles514\lua files\effecttool\vr_prtg.lub                           0.2     1          COMPLETO                  IDENTICO
+luafiles514\lua files\effecttool\vr_prtg03.lub                         0.2     1          COMPLETO                  IDENTICO
+luafiles514\lua files\enchant\enchantlist.lub                       1820.8     1          COMPLETO                  IDENTICO
+luafiles514\lua files\equipmentproperties\equipmentproperties.lub   8586.4 12948          COMPLETO                  IDENTICO
+luafiles514\lua files\hateffectinfo\footprinteffectinfo.lub            8.6     1          COMPLETO                  IDENTICO
+luafiles514\lua files\hateffectinfo\hateffectids.lub                  17.3     1          COMPLETO                  IDENTICO
+luafiles514\lua files\itemdbnametbl.lub                              294.8     2          COMPLETO                  IDENTICO
+luafiles514\lua files\itemreform\itemreformsystem.lub                663.6     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_link_krpri.lub                 557.7     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_linkdistance_krpri.lub        1350.0     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_map_krpri.lub                   65.8     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_mob_krpri.lub                  357.7     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_npc_krpri.lub                  656.7     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_npcdistance_krpri.lub         2494.4     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_picknpc_krpri.lub               21.1     1          COMPLETO                  IDENTICO
+luafiles514\lua files\navigation\navi_scroll_krpri.lub                 0.3     1          COMPLETO                  IDENTICO
+luafiles514\lua files\probabilityinfo\packageitem.lub               2863.8     2          COMPLETO                  IDENTICO
+luafiles514\lua files\probabilityinfo\simplecashshopscript.lub        11.1     2          COMPLETO                  IDENTICO
+luafiles514\lua files\selectpackage\selectpackageitem_cln.lub        103.5     2          COMPLETO                  IDENTICO
+luafiles514\lua files\stateicon\efstids.lub                           72.2     2          COMPLETO                  IDENTICO
+luafiles514\lua files\stateicon\stateiconimginfo.lub                  47.9     1          COMPLETO                  IDENTICO
+luafiles514\lua files\stateicon\stateiconinfo.lub                    233.2     1          COMPLETO                  IDENTICO
+luafiles514\lua files\transparentitem\transparentitem.lub             18.9     1          COMPLETO                  IDENTICO
+luafiles514\lua files\worldviewdata\worldviewdata_language.lub        24.0     1          COMPLETO                  IDENTICO
+luafiles514\lua files\worldviewdata\worldviewdata_table.lub           63.9     1          COMPLETO                  IDENTICO
+
+── 9. TEXTO QUE NO COMPILA ───────────────────────────────────────────────────
+Ninguno: todo el texto compila.
+
+── 10. TEXTO DE GRF EDITOR QUE COMPILA ───────────────────────────────────────
+Ninguno.
+
+Fin del reporte.
